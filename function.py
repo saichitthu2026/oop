@@ -51,3 +51,10 @@ print(is_even(7))
 print(is_even(0))
 
 
+def myfun():
+    x=333
+    print(x)
+
+x=444
+myfun()
+print (x==x)
