@@ -241,3 +241,163 @@ a.earn(3)
 
 print(a.spend(6), a.point, b.point)  
 print(a.spend(5), a.point)          
+
+class TransitPass:
+    fare = 30
+    def cost(self, rides):
+        return self.fare * rides
+    
+a,b=TransitPass(),TransitPass()
+b.fare=20
+TransitPass.fare=35
+
+print(a.cost(2),b.cost(2))
+
+del b.fare
+print(a.cost(2), b.cost(2))
+
+
+class TaskList:
+    def __init__(self):
+        self.tasks=[]
+    def add(self, task):
+        self.tasks.append(task)
+
+home, school = TaskList(), TaskList()
+home.add("Buy rice")
+print(home.tasks)
+print(school.tasks)
+
+
+class OrderLine:               #eeeee
+    def __init__(self,name,unit_price,quantity=1):
+        self.name=name
+        self.unit_price=unit_price
+        self.quantity=quantity
+    def subtotal(self):
+        return self.unit_price * self.quantity
+    def __str__(self):
+        lable = f"{self.name} X {self.quantity}"
+        return f"{lable} = {self.subtotal()}"
+line= OrderLine("tea",60,2)
+print(line)
+line.quantity= 3
+print(line.subtotal())
+print(line)
+
+
+class Student:
+    def __init__(self,student_id,name):
+        self.student_id=student_id
+        self.name= name
+    
+    def __eq__(self,other):
+        if not isinstance(other,Student):
+            return NotImplemented
+        return self.student_id==other.student_id    
+    def __repr__(self):
+            # self.student_id = self.student_id
+            return f"student({self.student_id},{self.name})"
+a = Student(42,"Mai")
+b= Student(42, "Mail")
+c= Student(43, "Mai")
+
+print(a==b)
+print(a==c)
+print(repr(a))
+
+#              No==========12   ******************************************************** 
+
+# class Duration:
+#     def __init__(self,minutes,seconds):
+#         if minutes<0 or not  0 <= seconds <= 59:
+#             raise ValueError("Invalid duration")
+#         self.minutes=minutes
+#         self.seconds=seconds 
+
+#     def total_seconds(self):
+#         return self.minutes * 60 +self.seconds 
+#     def __add__(self,other):
+#         total=self.total_seconds()
+#         total += other.total_seconds()
+#         self.minutes,seconds=divmod(total,60)
+
+#     def __lt__(self,other):
+#         seconds = self.total_seconds()
+#         return seconds< other.total_seconds()
+#     def __str__(self):
+#         return f"{self.minutes}m {self.seconds}s "
+
+# a = Duration(1, 50)
+# b = Duration(0, 25)
+# total = a + b
+# times=[total, a, b]
+
+# for duration in sorted(times):
+
+#     print(duration)
+
+
+class Duration:
+    def __init__(self, minutes, seconds):
+        if minutes < 0 or not 0 <= seconds <= 59:
+            raise ValueError("Invalid duration")
+        self.minutes = minutes
+        self.seconds = seconds
+    def total_seconds(self):
+        return self.minutes * 60 + self.seconds
+    def __add__(self, other):
+        total = self.total_seconds()
+        total += other.total_seconds()
+        minutes, seconds = divmod(total, 60)
+        return Duration(minutes, seconds)
+    def __lt__(self, other):
+        seconds = self.total_seconds()
+        return seconds < other.total_seconds()
+    def __str__(self):
+        return f"{self.minutes}m {self.seconds}s"
+
+a = Duration(1, 50)
+b = Duration(0, 25)
+total = a + b
+times=[total, a, b]
+
+for duration in sorted(times):
+
+    print(duration)
+
+
+class GuestList:
+    def __init__(self):
+        self.names=set()
+      
+    def invite(self,name):
+        self.names.add(name.casefold()) 
+
+    def __len__(self):
+        return len(self.names)
+
+    def __contains__(self,name):
+        return name.casefold() in self.names 
+
+guests = GuestList()
+guests.invite("Mali")
+guests.invite("mali")
+guests.invite("Nok")
+print(len(guests))
+print("MALI" in guests)
+print("Mal" in guests)
+
+
+class RunningAverage:
+    def __init__(self):
+        self.total = 0
+        self.count = 0
+    def __call__(self, number):
+        self.total += number
+        self.count += 1
+        return self.total / self.count
+    
+a, b = RunningAverage(), RunningAverage()   
+print(a(10), a(20))
+print(b(100), a(30),b(200))
